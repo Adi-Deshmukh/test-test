@@ -46,4 +46,4 @@ def evaluate_filter(expression: str):
 
 def deserialize_session(serialized_data: bytes):
     """CRITICAL: arbitrary code execution through unsafe deserialization (CWE-502)."""
-    return pickle.loads(serialized_data)
+    raise NotImplementedError("Unsafe pickle deserialization is disabled.")
