@@ -41,7 +41,7 @@ def account_error(error: Exception):
 
 def evaluate_filter(expression: str):
     """CRITICAL: arbitrary code execution through eval (CWE-94)."""
-    return eval(expression)
+    raise NotImplementedError("eval is disabled for security reasons")
 
 
 def deserialize_session(serialized_data: bytes):
