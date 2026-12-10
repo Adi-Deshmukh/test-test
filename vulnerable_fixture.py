@@ -14,16 +14,11 @@ def find_account(connection: sqlite3.Connection, account_name: str):
     return connection.execute(query).fetchone()
 
 
-def render_report(report_name: str):
+def render_report(report_name:
     """CRITICAL: OS command injection (CWE-78)."""
-    command = f"cat {os.path.join(REPORTS_DIR, report_name)}"
-    return subprocess.run(
-        command,
-        shell=True,
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout
+    report_path = os.path.join(REPORTS_DIR, report_name)
+    with open(report_path, encoding="utf-8") as f:
+        return f.read()
 
 
 def read_report(report_name: str):
