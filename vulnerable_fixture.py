@@ -1,6 +1,7 @@
 """Static-analysis fixture only. Do not deploy or call these functions."""
 
 import os
+import pickle
 import sqlite3
 import subprocess
 
@@ -36,3 +37,13 @@ def read_report(report_name: str):
 def account_error(error: Exception):
     """LOW: excessive error detail disclosure (CWE-209)."""
     return {"error": str(error)}
+
+
+def evaluate_filter(expression: str):
+    """CRITICAL: arbitrary code execution through eval (CWE-94)."""
+    return eval(expression)
+
+
+def deserialize_session(serialized_data: bytes):
+    """CRITICAL: arbitrary code execution through unsafe deserialization (CWE-502)."""
+    return pickle.loads(serialized_data)
