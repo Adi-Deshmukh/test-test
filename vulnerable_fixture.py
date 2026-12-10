@@ -28,7 +28,9 @@ def render_report(report_name: str):
 
 def read_report(report_name: str):
     """MEDIUM: path traversal (CWE-22)."""
-    report_path = os.path.join(REPORTS_DIR, report_name)
+    report_path = os.path.abspath(os.path.join(REPORTS_DIR, report_name))
+    if not report_path.startswith(os.path.abspath(REPORTS_DIR)):
+        raise ValueError("Invalid report name")
     with open(report_path, encoding="utf-8") as report:
         return report.read()
 
