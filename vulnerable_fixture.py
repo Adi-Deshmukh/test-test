@@ -10,8 +10,8 @@ REPORTS_DIR = os.path.join(os.path.dirname(__file__), "reports")
 
 def find_account(connection: sqlite3.Connection, account_name: str):
     """CRITICAL: SQL injection (CWE-89)."""
-    query = f"SELECT id, name FROM accounts WHERE name = '{account_name}'"
-    return connection.execute(query).fetchone()
+    query = "SELECT id, name FROM accounts WHERE name = ?"
+    return connection.execute(query, (account_name,)).fetchone()
 
 
 def render_report(report_name: str):
