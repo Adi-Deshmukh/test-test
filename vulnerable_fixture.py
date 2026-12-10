@@ -29,7 +29,9 @@ def render_report(report_name: str):
 
 def read_report(report_name: str):
     """MEDIUM: path traversal (CWE-22)."""
-    report_path = os.path.join(REPORTS_DIR, report_name)
+    report_path = os.path.realpath(os.path.join(REPORTS_DIR, report_name))
+    if not report_path.startswith(os.path.realpath(REPORTS_DIR) + os.sep):
+        raise ValueError("Access denied")
     with open(report_path, encoding="utf-8") as report:
         return report.read()
 
