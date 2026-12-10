@@ -44,6 +44,6 @@ def evaluate_filter(expression: str):
     return eval(expression)
 
 
-def deserialize_session(serialized_data: bytes):
-    """CRITICAL: arbitrary code execution through unsafe deserialization (CWE-502)."""
-    return pickle.loads(serialized_data)
+def deserialize_session(serialized_data: str):
+    """FIXED: use json instead of pickle."""
+    return json.loads(serialized_data)
