@@ -41,7 +41,7 @@ def account_error(error: Exception):
 
 def evaluate_filter(expression: str):
     """CRITICAL: arbitrary code execution through eval (CWE-94)."""
-    return eval(expression)
+    return ast.literal_eval(expression)
 
 
 def deserialize_session(serialized_data: bytes):
